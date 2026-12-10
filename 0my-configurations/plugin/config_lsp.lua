@@ -4,7 +4,7 @@ ck.setup {
     name = 'LSP',
     ['K'] =  {act = vim.lsp.buf.hover, desc = 'LSP show documentation'},
     ['\\'] = {
-        ['f'] = {mode = {'v'}, act = function() vim.lsp.buf.format{ range = {} } end, desc = 'LSP format selected lines'},
+        ['f'] = {mode = {'v'}, act = vim.lsp.buf.format, desc = 'LSP format selected lines'},
         ['a'] = {mode = {'n', 'v'}, act = function()
             local mode = vim.api.nvim_get_mode()
             if mode.mode == 'v' or mode.mode == 'V' or mode.mode == '\22' then
