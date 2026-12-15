@@ -67,6 +67,12 @@ function KitielConnection:terminals(filter)
         for _, instance in ipairs(self:ls()) do
             for _, tab in ipairs(instance.tabs) do
                 for _, window in ipairs(tab.windows) do
+                    if window.title == 'IPython: code/wekapp' then
+                        --These come from Plumbum's SshMachine - even though it's not in the foreground
+                        while window.foreground_processes[#window.foreground_processes].cmdline[1] == '/usr/bin/ssh' do
+                            window.foreground_processes[#window.foreground_processes] = nil
+                        end
+                    end
                     coroutine.yield(setmetatable({
                         parent = self,
                         id = window.id,
