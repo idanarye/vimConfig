@@ -1,4 +1,8 @@
 require'claudecode'.setup {
+    track_selection = false,
+    terminal = {
+        auto_insert = false,
+    },
 }
 
 local ck = require'caskey'
